@@ -1,0 +1,792 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap');
+
+:root {
+  /* ONE THEME ONLY: "CYBER VIOLET MAKER" */
+  /* Midnight black-violet background */
+  --bg-base: #0A0612;
+  --bg-deep: #06030c;
+  /* Deep purple panels */
+  --bg-panel: #170F2B;
+  --bg-panel-elevated: #21153d;
+
+  /* Main highlight: Electric Violet */
+  --electric-violet: #8B5CF6;
+  --violet-glow: rgba(139, 92, 246, 0.45);
+  --violet-dim: rgba(139, 92, 246, 0.12);
+  --violet-border: rgba(139, 92, 246, 0.32);
+  --violet-border-bright: rgba(139, 92, 246, 0.85);
+
+  /* Small accent: Hot Pink */
+  --hot-pink: #EC4899;
+  --pink-dim: rgba(236, 72, 153, 0.16);
+  --pink-glow: rgba(236, 72, 153, 0.45);
+
+  /* Small accent: Cyan */
+  --cyan: #22D3EE;
+  --cyan-dim: rgba(34, 211, 238, 0.16);
+  --cyan-glow: rgba(34, 211, 238, 0.45);
+
+  /* Lavender-white main text */
+  --text-primary: #F3EEFF;
+
+  /* Soft purple-grey secondary text */
+  --text-secondary: #A79BC4;
+  --text-muted: #796c99;
+
+  /* TRANSPARENT LIQUID GLASS (ABSOLUTELY NO BLUR ANYWHERE: NO BACKDROP-FILTER, NO CSS BLUR) */
+  --glass-surface: rgba(23, 15, 43, 0.72);
+  --glass-surface-hover: rgba(33, 21, 61, 0.84);
+  --glass-border: rgba(139, 92, 246, 0.3);
+  --glass-border-hover: rgba(139, 92, 246, 0.8);
+  --glass-shadow: 0 16px 40px rgba(6, 3, 12, 0.85), inset 0 1px 1px rgba(243, 238, 255, 0.22), inset 0 0 20px rgba(139, 92, 246, 0.1);
+  --glass-shadow-hover: 0 22px 50px rgba(6, 3, 12, 0.96), inset 0 1px 2px rgba(243, 238, 255, 0.38), inset 0 0 28px rgba(139, 92, 246, 0.22);
+
+  /* TYPOGRAPHY: Headings Orbitron, Body Inter */
+  --font-heading: 'Orbitron', 'Rajdhani', sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+/* RESET & CORE DEFAULTS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  scroll-behavior: auto; /* Handled by Lenis */
+  overflow-x: hidden;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, #150c29 0%, #0A0612 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* PROCEDURAL FILM GRAIN OVERLAY */
+#grain-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.038;
+}
+
+/* THREE.JS CANVAS CONTAINERS */
+/* Page 1 Only: Strictly scoped to intro section so photo never appears below */
+#intro-canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: auto;
+  transition: opacity 0.4s ease-out;
+}
+
+/* Cyber Violet 3D Background Canvas (Controller, Drone, Microchip, Particle Trails) */
+#cyber-violet-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+/* GLOWING NEON GRID & AMBIENT VIOLET OVERLAY */
+.cyber-grid-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 65% 25%, rgba(139, 92, 246, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 20% 75%, rgba(236, 72, 153, 0.05) 0%, transparent 55%);
+  background-size: 54px 54px, 54px 54px, 100% 100%, 100% 100%;
+  background-position: center center;
+}
+
+/* PRELOADER: DARK VIOLET RING WITH REAL DOWNLOAD PERCENTAGE ONLY */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-deep);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+}
+
+#preloader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-ring-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.preloader-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(139, 92, 246, 0.16);
+  stroke-width: 2.4;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--electric-violet);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 565.48;
+  transition: stroke-dashoffset 0.12s ease-out;
+  filter: drop-shadow(0 0 8px var(--electric-violet));
+}
+
+.preloader-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.percent-symbol {
+  font-size: 1.15rem;
+  color: var(--electric-violet);
+  margin-left: 3px;
+  font-weight: 600;
+}
+
+/* FLOATING LIQUID GLASS NAVIGATION (NO BLUR ANYWHERE) */
+.glass-nav-container {
+  position: fixed;
+  top: 24px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 80;
+  pointer-events: none;
+}
+
+.glass-nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-nav::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Moving shine on glass navigation */
+.glass-nav::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(243, 238, 255, 0.08), rgba(139, 92, 246, 0.16), transparent);
+  animation: navShine 9s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes navShine {
+  0% { left: -120%; }
+  30%, 100% { left: 140%; }
+}
+
+.glass-nav:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.nav-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--electric-violet);
+  box-shadow: 0 0 10px var(--electric-violet);
+  margin-right: 6px;
+  animation: violetPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes violetPulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1.0; transform: scale(1.2); box-shadow: 0 0 14px var(--electric-violet); }
+}
+
+.nav-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  transition: color 0.25s ease, background 0.25s ease;
+  letter-spacing: 0.02em;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(139, 92, 246, 0.15);
+}
+
+/* PAGE 1: PHOTO INTRO (FULL-SCREEN WEBGL) */
+.intro-section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7vw;
+  z-index: 2;
+}
+
+/* Intro Typography Container: Placed so it NEVER overlaps the photo */
+.intro-typography-container {
+  position: relative;
+  z-index: 10;
+  max-width: 580px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.intro-typography-container.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-name {
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem, 6.2vw, 5.6rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 24px rgba(139, 92, 246, 0.3);
+}
+
+.intro-subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1.0rem, 1.8vw, 1.35rem);
+  color: var(--electric-violet);
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.intro-subtitle::before {
+  content: '';
+  display: inline-block;
+  width: 32px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--electric-violet));
+  box-shadow: 0 0 8px var(--electric-violet);
+}
+
+/* Intro Controls: Single Glass Reveal Button */
+.intro-controls {
+  position: absolute;
+  bottom: 48px;
+  left: 7vw;
+  z-index: 20;
+}
+
+/* PURE TRANSPARENT LIQUID GLASS BUTTON (NO BLUR ANYWHERE) */
+.liquid-glass-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 28px;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease,
+              background 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.liquid-glass-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(243, 238, 255, 0.1), rgba(139, 92, 246, 0.25), transparent);
+  transition: left 0.6s ease;
+}
+
+.liquid-glass-btn:hover::before {
+  left: 100%;
+}
+
+.liquid-glass-btn:hover {
+  transform: translateY(-2px);
+  background: var(--glass-surface-hover);
+  border-color: var(--electric-violet);
+  box-shadow: var(--glass-shadow-hover);
+  color: #FFFFFF;
+}
+
+.liquid-glass-btn:active {
+  transform: translateY(0);
+}
+
+.btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--electric-violet);
+  box-shadow: 0 0 10px var(--electric-violet);
+}
+
+/* MAIN SCROLLABLE CONTENT (PAGES AFTER INTRO, ZERO PHOTO) */
+.portfolio-main-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 6vw 120px 6vw;
+}
+
+.portfolio-section {
+  position: relative;
+  padding: 100px 0 60px 0;
+}
+
+.section-header {
+  margin-bottom: 38px;
+}
+
+.section-label {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-label::before {
+  content: '//';
+  color: var(--electric-violet);
+  font-weight: 800;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.section-intro-text {
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 880px;
+  margin-top: 14px;
+}
+
+/* PURE TRANSPARENT LIQUID GLASS CARDS (NO BLUR ANYWHERE) */
+.liquid-glass-card {
+  position: relative;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 34px;
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  overflow: hidden;
+}
+
+/* Subtle moving shine on glass cards */
+.liquid-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent 20%, rgba(243, 238, 255, 0.05) 45%, rgba(139, 92, 246, 0.12) 50%, rgba(243, 238, 255, 0.05) 55%, transparent 80%);
+  animation: cardShine 12s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes cardShine {
+  0% { left: -150%; }
+  35%, 100% { left: 160%; }
+}
+
+/* Diagonal glass edge sheen highlight */
+.liquid-glass-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: linear-gradient(135deg, rgba(243, 238, 255, 0.07) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: 16px 16px 0 0;
+}
+
+.liquid-glass-card:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-surface-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* 5 FLOATING 3D GLASS CARDS GRID (WHY HIRE ME) */
+.cards-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.card-index {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--electric-violet);
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  line-height: 1.3;
+}
+
+.card-body {
+  font-size: 0.98rem;
+  line-height: 1.74;
+  color: var(--text-secondary);
+}
+
+/* TECHNICAL & PERSONAL SKILLS (GLASS CHIPS / 3D TILES) */
+.skills-orbit-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.skill-glass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: var(--glass-surface);
+  border: 1px solid var(--glass-border);
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-glass-chip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(243, 238, 255, 0.08) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.skill-glass-chip:hover {
+  border-color: var(--electric-violet);
+  background: var(--glass-surface-hover);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.25), inset 0 0 16px rgba(139, 92, 246, 0.15);
+}
+
+/* Accent status dot on each skill chip */
+.violet-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--electric-violet);
+  box-shadow: 0 0 8px var(--electric-violet);
+  flex-shrink: 0;
+}
+
+.pink-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--hot-pink);
+  box-shadow: 0 0 8px var(--hot-pink);
+  flex-shrink: 0;
+}
+
+.cyan-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  flex-shrink: 0;
+}
+
+/* VERTICAL 3D GLASS TIMELINE (ACHIEVEMENTS & CERTIFICATIONS) */
+.timeline-vertical {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-left: 36px;
+}
+
+.timeline-vertical::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 11px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--electric-violet) 0%, var(--hot-pink) 50%, var(--cyan) 100%);
+  box-shadow: 0 0 8px rgba(139, 92, 246, 0.4);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-node {
+  position: absolute;
+  left: -36px;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--bg-deep);
+  border: 2px solid var(--electric-violet);
+  box-shadow: 0 0 10px var(--violet-glow);
+}
+
+.timeline-date {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.timeline-heading {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.timeline-sub {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--electric-violet);
+  margin-bottom: 14px;
+}
+
+.timeline-body {
+  font-size: 1.0rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+/* CONTACT SECTION (LAST PAGE, NOTHING BELOW IT) */
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 760px;
+}
+
+.contact-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 30px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.contact-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-type-label {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--hot-pink);
+  text-transform: uppercase;
+}
+
+.contact-value {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .intro-section {
+    padding: 0 5vw;
+  }
+  .portfolio-main-content {
+    padding: 30px 5vw 100px 5vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .glass-nav-container {
+    top: 12px;
+  }
+  .glass-nav {
+    overflow-x: auto;
+    max-width: 94vw;
+    padding: 6px 12px;
+    gap: 4px;
+  }
+  .nav-link {
+    font-size: 0.74rem;
+    padding: 5px 8px;
+    white-space: nowrap;
+  }
+  .intro-section {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 0 6vw 45px 6vw;
+  }
+  .intro-name {
+    font-size: clamp(2.3rem, 7.8vw, 3.4rem);
+    margin-bottom: 8px;
+  }
+  .intro-typography-container {
+    max-width: 100%;
+    margin-bottom: 18px;
+  }
+  .intro-controls {
+    position: relative;
+    left: 0;
+    bottom: 0;
+  }
+  .cards-grid-5 {
+    grid-template-columns: 1fr;
+  }
+  .timeline-vertical {
+    padding-left: 28px;
+  }
+  .timeline-node {
+    left: -28px;
+  }
+  .contact-card-link {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

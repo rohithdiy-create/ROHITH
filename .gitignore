@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Production build outputs
+dist/
+
+# Chrome test temporary profiles and caches
+.chrome_tmp/
+.chrome_tmp_*/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment and OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohith K | Aircraft Maintenance Science Student</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <!-- Light Film Grain Overlay -->
+  <canvas id="grain-canvas"></canvas>
+
+  <!-- Preloader: Dark Violet Ring Showing Only the Real Download Percentage -->
+  <div id="preloader">
+    <div class="preloader-ring-wrapper">
+      <svg class="preloader-svg" viewBox="0 0 200 200">
+        <circle class="ring-track" cx="100" cy="100" r="90" />
+        <circle class="ring-progress" id="preloader-bar" cx="100" cy="100" r="90" />
+      </svg>
+      <div class="preloader-value">
+        <span id="preloader-num">0</span><span class="percent-symbol">%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background Animated Glowing Grid & 3D Game Controller, Drone, Microchip Scene -->
+  <div class="cyber-grid-overlay"></div>
+  <div id="cyber-violet-canvas-container"></div>
+
+  <!-- Floating Liquid Glass Navigation (No Name Repeated at Top, No Blur) -->
+  <header class="glass-nav-container">
+    <nav class="glass-nav">
+      <span class="nav-status-dot"></span>
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#why-hire-me">Why Hire Me</a>
+      <a class="nav-link" href="#technical-skills">Technical Skills</a>
+      <a class="nav-link" href="#personal-skills">Personal Skills</a>
+      <a class="nav-link" href="#achievements">Achievements &amp; Certifications</a>
+      <a class="nav-link" href="#languages">Languages</a>
+      <a class="nav-link" href="#hobbies">Hobbies &amp; Interests</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- PAGE 1: PHOTO INTRO (Full Screen, Only Photo Lives Here) -->
+  <section id="intro" class="intro-section">
+    <!-- 3D Dot Matrix & Cut-Out Photo Canvas (Scoped to Page 1 Only) -->
+    <div id="intro-canvas-container"></div>
+
+    <!-- Intro Typography in Theme's Glass Style (Placed so NOTHING Overlaps Face or Body) -->
+    <div class="intro-typography-container" id="intro-typography">
+      <h1 class="intro-name">Rohith K</h1>
+      <div class="intro-subtitle">Aircraft Maintenance Science Student</div>
+    </div>
+
+    <!-- Transparent Liquid Glass Reveal Button -->
+    <div class="intro-controls">
+      <button class="liquid-glass-btn" id="reveal-toggle-btn">
+        <span class="btn-dot"></span>
+        <span id="reveal-btn-label">Reveal</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTIONS (Pages After Intro, Zero Photo, Floating 3D Glass Panels) -->
+  <main class="portfolio-main-content">
+    
+    <!-- 1. ABOUT: PROFESSIONAL SUMMARY -->
+    <section id="about" class="portfolio-section">
+      <div class="section-header">
+        <div class="section-label">Professional Summary</div>
+        <h2 class="section-title">About</h2>
+      </div>
+      <div class="liquid-glass-card">
+        <p class="section-intro-text" style="color: var(--text-primary); margin-top: 0; font-size: 1.15rem; line-height: 1.85;">
+          Aircraft Maintenance Science student who combines technical aptitude with real industry exposure and a record of achievement. Quick to learn, reliable under pressure, and driven by a hands-on, problem-solving mindset. Turns innovative ideas into practical solutions and brings discipline, dedication and precision to everything. Seeking an opportunity in an aviation or aerospace organisation where I can contribute from day one, enhance my technical expertise and grow into a long-term asset to the team.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. WHY HIRE ME -->
+    <section id="why-hire-me" class="portfolio-section">
+      <div class="section-header">
+        <div class="section-label">Core Capabilities</div>
+        <h2 class="section-title">Why Hire Me</h2>
+        <p class="section-intro-text">
+          I bring a rare combination of technical discipline, creative problem-solving, and a hands-on approach to engineering, which makes me a dependable addition to any aviation or aerospace organisation from the very first day.
+        </p>
+      </div>
+
+      <div class="cards-grid-5">
+        <div class="liquid-glass-card">
+          <div class="card-index">01 // HARDWARE &amp; SOFTWARE</div>
+          <h3 class="card-title">Technical Versatility</h3>
+          <p class="card-body">
+            I work across both hardware and software. I am proficient in C++ and Python and have practical experience in circuit design, basic robotics, and software design and development. This lets me understand a system as a whole, from the electronics that power it to the code that controls it.
+          </p>
+        </div>
+
+        <div class="liquid-glass-card">
+          <div class="card-index">02 // DESIGN &amp; REFINEMENT</div>
+          <h3 class="card-title">Innovation with Practical Results</h3>
+          <p class="card-body">
+            I turn ideas into working solutions. My experience in drone technology, electronics, application development, web design, and interactive game development has trained me to design, build, test, and refine. I value precision and always aim for solutions that are efficient and reliable.
+          </p>
+        </div>
+
+        <div class="liquid-glass-card">
+          <div class="card-index">03 // ATTENTION TO DETAIL</div>
+          <h3 class="card-title">Precision and Reliability</h3>
+          <p class="card-body">
+            I approach every task with discipline, attention to detail, and a strong sense of ownership. Miniature crafting, one of my pursuits, has sharpened my patience and accuracy, qualities that matter in any safety-critical environment.
+          </p>
+        </div>
+
+        <div class="liquid-glass-card">
+          <div class="card-index">04 // RAPID ADAPTATION</div>
+          <h3 class="card-title">Quick Learner, Calm Under Pressure</h3>
+          <p class="card-body">
+            I pick up new tools, systems, and procedures quickly, and I stay composed and focused when deadlines are tight. I make sound decisions and act on them with confidence.
+          </p>
+        </div>
+
+        <div class="liquid-glass-card">
+          <div class="card-index">05 // MULTILINGUAL COLLABORATION</div>
+          <h3 class="card-title">Strong Communicator and Team Player</h3>
+          <p class="card-body">
+            I communicate clearly in English, Tamil, and Telugu, which helps me work effectively with diverse teams and stakeholders. I collaborate openly, share knowledge, and contribute positively to a shared goal.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TECHNICAL SKILLS (GLASS CHIPS / 3D TILES) -->
+    <section id="technical-skills" class="portfolio-section">
+      <div class="section-header">
+        <div class="section-label">Engineering Proficiencies</div>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+
+      <div class="skills-orbit-container">
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>C</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>C++</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>Java</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>JavaScript</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="cyan-status-dot"></span>
+          <span>Python</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="cyan-status-dot"></span>
+          <span>MS Excel, PowerPoint &amp; Word</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>Robotics</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>Circuit &amp; PCB Design</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="cyan-status-dot"></span>
+          <span>Software Design and Development</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>AI Agent Development</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>UAV Design and Development</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERSONAL SKILLS -->
+    <section id="personal-skills" class="portfolio-section">
+      <div class="section-header">
+        <div class="section-label">Professional Mindset</div>
+        <h2 class="section-title">Personal Skills</h2>
+      </div>
+
+      <div class="skills-orbit-container">
+        <div class="skill-glass-chip">
+          <span class="cyan-status-dot"></span>
+          <span>Decision-Making</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>Communication Skills</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>Teamwork</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="cyan-status-dot"></span>
+          <span>Innovation &amp; Creative Thinking</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>Time Management</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>Adaptability and Flexibility</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ACHIEVEMENTS AND CERTIFICATIONS (3D TIMELINE, NEWEST FIRST) -->
+    <section id="achievements" class="portfolio-section">
+      <div class="section-header">
+        <div class="section-label">Milestones &amp; Training</div>
+        <h2 class="section-title">Achievements and Certifications</h2>
+      </div>
+
+      <div class="timeline-vertical">
+        <!-- August 2025: Advanced Drone Technology Workshop -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="liquid-glass-card">
+            <div class="timeline-date">AUGUST 2025</div>
+            <h3 class="timeline-heading">Advanced Drone Technology Workshop</h3>
+            <div class="timeline-sub">IIT Madras, Technoxian Drone Technology Workshop Series</div>
+            <p class="timeline-body">
+              Hands-on drone technology workshop in collaboration with Champions21 and IIT Madras.
+            </p>
+          </div>
+        </div>
+
+        <!-- March 2025: Aeroquest – Aerospace Bootcamp -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="liquid-glass-card">
+            <div class="timeline-date">MARCH 2025</div>
+            <h3 class="timeline-heading">Aeroquest – Aerospace Bootcamp</h3>
+            <div class="timeline-sub">Nova Aerospace, Remo International College</div>
+            <p class="timeline-body">
+              Completed a 3-day bootcamp on Aeromodelling, Drone Modelling and Rocket Modelling, with theory sessions and hands-on workshops.
+            </p>
+          </div>
+        </div>
+
+        <!-- November 2024: Batik Air Ground Operations Familiarisation -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="liquid-glass-card">
+            <div class="timeline-date">NOVEMBER 2024</div>
+            <h3 class="timeline-heading">Batik Air Ground Operations Familiarisation</h3>
+            <div class="timeline-sub">Kuala Lumpur International Airport, Malaysia</div>
+            <p class="timeline-body">
+              Familiarisation visit to Batik Air ground operations.
+            </p>
+          </div>
+        </div>
+
+        <!-- November 2024: UniKL MIAT Educational Visit -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="liquid-glass-card">
+            <div class="timeline-date">NOVEMBER 2024</div>
+            <h3 class="timeline-heading">UniKL MIAT Educational Visit</h3>
+            <div class="timeline-sub">Universiti Kuala Lumpur, Malaysian Institute of Aviation Technology</div>
+            <p class="timeline-body">
+              Educational visit exploring aviation technology and maintenance infrastructure.
+            </p>
+          </div>
+        </div>
+
+        <!-- Malaysia Education Tour -->
+        <div class="timeline-item">
+          <div class="timeline-node"></div>
+          <div class="liquid-glass-card">
+            <div class="timeline-date">EDUCATION TOUR</div>
+            <h3 class="timeline-heading">Malaysia Education Tour</h3>
+            <div class="timeline-sub">Taj Tours Malaysia, for Remo International College</div>
+            <p class="timeline-body">
+              Customised 6-day education tour.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LANGUAGES -->
+    <section id="languages" class="portfolio-section">
+      <div class="section-header">
+        <div class="section-label">Communication</div>
+        <h2 class="section-title">Languages</h2>
+      </div>
+
+      <div class="skills-orbit-container">
+        <div class="skill-glass-chip" style="font-size: 1.1rem; padding: 16px 32px;">
+          <span class="cyan-status-dot"></span>
+          <span>English</span>
+        </div>
+        <div class="skill-glass-chip" style="font-size: 1.1rem; padding: 16px 32px;">
+          <span class="violet-status-dot"></span>
+          <span>Tamil</span>
+        </div>
+        <div class="skill-glass-chip" style="font-size: 1.1rem; padding: 16px 32px;">
+          <span class="pink-status-dot"></span>
+          <span>Telugu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HOBBIES AND INTERESTS -->
+    <section id="hobbies" class="portfolio-section">
+      <div class="section-header">
+        <div class="section-label">Interests &amp; Pursuits</div>
+        <h2 class="section-title">Hobbies and Interests</h2>
+      </div>
+
+      <div class="skills-orbit-container">
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>Gaming</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>Electronics</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="cyan-status-dot"></span>
+          <span>Coding</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>Miniature Crafting</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="violet-status-dot"></span>
+          <span>Application Development</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="cyan-status-dot"></span>
+          <span>Web Designing</span>
+        </div>
+        <div class="skill-glass-chip">
+          <span class="pink-status-dot"></span>
+          <span>Interactive Game Development</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT (LAST SECTION, WITH GLASS BUTTONS, NOTHING ELSE AT THE BOTTOM) -->
+    <section id="contact" class="portfolio-section" style="padding-bottom: 50px;">
+      <div class="section-header">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Contact</h2>
+      </div>
+
+      <div class="contact-container">
+        <div class="liquid-glass-card contact-card-link">
+          <div class="contact-info-block">
+            <span class="contact-type-label">Email</span>
+            <span class="contact-value">rohith.diy@gmail.com</span>
+          </div>
+          <a href="mailto:rohith.diy@gmail.com" class="liquid-glass-btn">
+            <span class="btn-dot"></span>
+            <span>Send Email</span>
+          </a>
+        </div>
+
+        <div class="liquid-glass-card contact-card-link">
+          <div class="contact-info-block">
+            <span class="contact-type-label">LinkedIn</span>
+            <span class="contact-value">linkedin.com/in/rohith-k-2b34ba425</span>
+          </div>
+          <a href="https://linkedin.com/in/rohith-k-2b34ba425" target="_blank" rel="noopener noreferrer" class="liquid-glass-btn">
+            <span class="btn-dot"></span>
+            <span>Open LinkedIn</span>
+          </a>
+        </div>
+
+        <div class="liquid-glass-card contact-card-link">
+          <div class="contact-info-block">
+            <span class="contact-type-label">Location</span>
+            <span class="contact-value">Thiruverkadu, Chennai, Tamil Nadu – 600077</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
